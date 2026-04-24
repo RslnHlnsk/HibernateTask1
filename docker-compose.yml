@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:18
+    build: .
+    container_name: data-jpa-demo
+    environment:
+      POSTGRES_DB: personsTable
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mantis
+      driver-class-name: org.postgresql.Driver
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./src/main/resources/db/migration:/docker-entrypoint-initdb.d:ro

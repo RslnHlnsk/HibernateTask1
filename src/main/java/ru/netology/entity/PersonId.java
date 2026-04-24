@@ -1,43 +1,38 @@
 package ru.netology.entity;
 
 import java.io.Serializable;
+import jakarta.persistence.Embeddable;
 import java.util.Objects;
 
+@Embeddable
 public class PersonId implements Serializable {
-    private String name;
-    private String surname;
-    private Integer age;
+
+    private Long personId;
 
     public PersonId() {}
 
-    public PersonId(String name, String surname, Integer age) {
-        this.name = name;
-        this.surname = surname;
-        this.age = age;
+    public PersonId(Long personId) {
+        this.personId = personId;
     }
 
-    // геттеры и сеттеры
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public Long getPersonId() {
+        return personId;
+    }
 
-    public String getSurname() { return surname; }
-    public void setSurname(String surname) { this.surname = surname; }
-
-    public Integer getAge() { return age; }
-    public void setAge(Integer age) { this.age = age; }
+    public void setPersonId(Long personId) {
+        this.personId = personId;
+    }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof PersonId)) return false;
-        PersonId personId = (PersonId) o;
-        return Objects.equals(name, personId.name) &&
-                Objects.equals(surname, personId.surname) &&
-                Objects.equals(age, personId.age);
+        PersonId personId1 = (PersonId) o;
+        return Objects.equals(personId, personId1.personId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, surname, age);
+        return Objects.hash(personId);
     }
 }

@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>ru.netology</groupId>
-    <artifactId>HibernateTask1</artifactId>
+    <artifactId>SpringDataJPA</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>HibernateTask1</name>
-    <description>HibernateTask1</description>
+    <name>SpringDataJPA</name>
+    <description>SpringDataJPA</description>
     <url/>
     <licenses>
         <license/>
@@ -42,8 +42,16 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
-            <scope>runtime</scope>
+            <version>42.7.7</version>
         </dependency>
+
+        <dependency>
+        <groupId>jakarta.persistence</groupId>
+        <artifactId>jakarta.persistence-api</artifactId>
+        <version>3.2.0</version>
+        </dependency>
+
+
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>

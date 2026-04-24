@@ -2,20 +2,35 @@ package ru.netology.controller;
 
 import ru.netology.entity.Person;
 import ru.netology.service.PersonService;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
-@RequestMapping("/persons")
+@RequestMapping("/api/persons")
 public class PersonController {
 
-    @Autowired
-    private PersonService personService;
+    private final PersonService service;
 
-    @GetMapping("/by-city")
-    public List<Person> getPersonsByCity(@RequestParam String city) {
-        return personService.getPersonsByCity(city);
+    public PersonController(PersonService service) {
+        this.service = service;
+    }
+
+    @GetMapping("/city/{city}")
+    public List<Person> getPersonsByCity(@PathVariable String city) {
+        return service.getPersonsByCity(city);
+    }
+
+    @GetMapping("/age/less-than/{age}")
+    public List<Person> getPersonsYoungerThan(@PathVariable int age) {
+        return service.getPersonsYoungerThan(age);
+    }
+
+    @GetMapping("/name-surname")
+    public ResponseEntity<Person> getPersonByNameAndSurname(@RequestParam String name, @RequestParam String surname) {
+        Optional<Person> personOpt = service.findPersonByNameAndSurname(name, surname);
+        return personOpt.map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 }
