@@ -28,5 +28,4 @@ public class PersonService {
         return repository.findByNameAndSurname(name, surname);
     }
 
-    // CRUD операции можно добавить по необходимости
 }
